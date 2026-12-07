@@ -10,8 +10,39 @@
     "toolName": "Sawubona Commons"
   },
   "menu": [
-    "about",
-    "faq",
-    "contact"
-  ]
+    {
+      "label": {
+        "en": "About",
+        "nl": "Over de app"
+      },
+      "page": "about",
+      "position": "more"
+    },
+    {
+      "label": {
+        "en": "FAQ",
+        "nl": "FAQ"
+      },
+      "page": "faq",
+      "position": "more"
+    },
+    {
+      "label": {
+        "en": "Contact",
+        "nl": "Contact"
+      },
+      "page": "contact",
+      "position": "more"
+    },
+    {
+      "label": {
+        "en": "Consortium",
+        "nl": "Consortium"
+      },
+      "url": "https://www.colonialcollections.nl/",
+      "position": "more"
+    }
+  ],
+  "logo": "branding/logo-colonial-collections-datahub-beta.png",
+  "completeTexts": true
 }

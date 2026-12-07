@@ -1,0 +1,145 @@
+name: Build the v2 image
+
+# Builds Colonial Collections on the datahub's second version: the datahub
+# application (p-322/datahub) at the version the file `v2/datahub-version`
+# names, with the folder `v2/` of this repository as its content folder.
+# Nothing here touches the first version in apps/ and packages/.
+#
+# On a pull request the image is built and started, and nothing is pushed: a
+# missing file, a text the datahub does not have or a logo that
+# settings.json names but that is not here stops the build, with the problem
+# named in the log.
+#
+# On a push to main or to v2-content the same image is then pushed to
+# ghcr.io/colonial-heritage/colonial-collections, tagged `v2` and with the
+# commit.
+#
+# NEXT_PUBLIC_* values are inlined into the browser bundle at build time, so
+# they come in as build args from repository *variables* (Settings → Secrets
+# and variables → Actions → Variables). They are public by design.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['v2/**', '.github/workflows/build-v2-image.yml']
+  push:
+    branches: [main, v2-content]
+    paths: ['v2/**', '.github/workflows/build-v2-image.yml']
+
+concurrency:
+  group: build-v2-image-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }} # ghcr.io/colonial-heritage/colonial-collections
+  DATAHUB_REPOSITORY: p-322/datahub
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v5
+        with:
+          path: content
+
+      - name: Read which datahub version to build against
+        id: datahub
+        run: |
+          version="$(tr -d '[:space:]' < content/v2/datahub-version)"
+          if [ -z "$version" ]; then
+            echo "v2/datahub-version is empty: it must name a tag or a commit of ${DATAHUB_REPOSITORY}." >&2
+            exit 1
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the datahub at that version
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.DATAHUB_REPOSITORY }}
+          ref: ${{ steps.datahub.outputs.version }}
+          path: datahub
+
+      # The Dockerfile takes the content folder as a path inside its build
+      # context, which is the datahub checkout.
+      - name: Put the v2 folder in the build context
+        run: |
+          mkdir datahub/customer
+          cp -R content/v2/. datahub/customer/
+
+      - name: Require the sign-in key
+        env:
+          KEY: ${{ vars.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "The repository variable NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is not set; without it nobody can sign in to the site that is built." >&2
+            exit 1
+          fi
+
+      - name: Stamp the build time
+        id: built
+        run: echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v4
+
+      # BUILD, INSPECT, THEN PUSH: `load: true` puts the image in the local
+      # daemon without publishing, verify-image.sh starts it, and only a
+      # running server gets pushed. The second build is a cache hit.
+      - name: Build for inspection (not pushed)
+        uses: docker/build-push-action@v7
+        with:
+          context: datahub
+          platforms: linux/amd64 # Enterprise's arch
+          load: true
+          push: false
+          tags: colonial-collections-datahub:inspect
+          build-args: |
+            APP=researcher
+            CONTENT=customer
+            NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=${{ vars.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+            NEXT_PUBLIC_CLERK_SIGN_IN_URL=${{ vars.NEXT_PUBLIC_CLERK_SIGN_IN_URL || '/sign-in' }}
+            NEXT_PUBLIC_CLERK_SIGN_UP_URL=${{ vars.NEXT_PUBLIC_CLERK_SIGN_UP_URL || '/sign-up' }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Verify the image contents
+        run: bash datahub/scripts/verify-image.sh colonial-collections-datahub:inspect
+
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        if: github.event_name != 'pull_request'
+        uses: docker/build-push-action@v7
+        with:
+          context: datahub
+          platforms: linux/amd64 # Enterprise's arch
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:v2
+          labels: |
+            org.opencontainers.image.title=Colonial Collections datahub, second version
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.created=${{ steps.built.outputs.at }}
+            org.opencontainers.image.version=${{ github.sha }}
+            com.p-322.datahub.version=${{ steps.datahub.outputs.version }}
+          build-args: |
+            APP=researcher
+            CONTENT=customer
+            NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=${{ vars.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+            NEXT_PUBLIC_CLERK_SIGN_IN_URL=${{ vars.NEXT_PUBLIC_CLERK_SIGN_IN_URL || '/sign-in' }}
+            NEXT_PUBLIC_CLERK_SIGN_UP_URL=${{ vars.NEXT_PUBLIC_CLERK_SIGN_UP_URL || '/sign-up' }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

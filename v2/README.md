@@ -9,11 +9,12 @@ keeps working.
 
 | File | What it holds | Copied from |
 | --- | --- | --- |
-| `settings.json` | The site's name and address, how its nanopublications are signed, the pages in the menu. | new |
+| `settings.json` | The site's name and address, how its nanopublications are signed, the logo, the links in the header and the footer. | new |
 | `theme/theme.json` | Colours, font names, shadows. | the palette in `packages/tailwind-config` |
 | `texts/en.json`, `texts/nl.json` | The interface texts, in Colonial Collections' wording. | `apps/researcher/src/messages/*/messages.json` |
 | `pages/en/`, `pages/nl/` | The about, FAQ, contact and roadmap pages. | `apps/researcher/src/messages/*/about.mdx`, `packages/content` |
 | `walkthrough/en.yaml`, `walkthrough/nl.yaml` | The video tutorials on the home page. | `apps/researcher/src/messages/*/walkthrough.yaml` |
+| `pages/*/home.mdx` | The block on the home page: the same video tutorials, as a page the new datahub shows. | written from the walkthrough files |
 | `branding/` | The logos and the browser icon. | `packages/ui/branding`, `apps/researcher/src/app` |
 | `datahub-version` | The one version of p-322/datahub this site is built against. | new |
 
