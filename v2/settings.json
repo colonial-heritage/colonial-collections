@@ -1,0 +1,17 @@
+{
+  "siteName": "Colonial Collections",
+  "siteUrl": "https://colonialcollections-staging.p-322.com/",
+  "idPrefix": "https://datahub.sawubona-commons.eu/id/",
+  "nanopub": {
+    "vocabularyUrl": "https://sawubona-commons.eu/ns/nanopub#",
+    "agentUrl": "https://datahub.sawubona-commons.eu/nanopub-agent",
+    "agentName": "Sawubona Commons Bot",
+    "toolUrl": "https://datahub.sawubona-commons.eu/",
+    "toolName": "Sawubona Commons"
+  },
+  "menu": [
+    "about",
+    "faq",
+    "contact"
+  ]
+}
