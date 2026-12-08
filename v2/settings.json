@@ -1,6 +1,6 @@
 {
   "siteName": "Colonial Collections",
-  "siteUrl": "https://colonialcollections-staging.p-322.com/",
+  "siteUrl": "https://v2.colonialcollections.nl/",
   "idPrefix": "https://datahub.sawubona-commons.eu/id/",
   "nanopub": {
     "vocabularyUrl": "https://sawubona-commons.eu/ns/nanopub#",
