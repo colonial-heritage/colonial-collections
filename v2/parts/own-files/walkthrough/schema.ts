@@ -1,6 +1,7 @@
-// Colonial Collections' own video walkthrough: what one video in the list must hold, copied from version 1 of the datahub
+// Colonial Collections' own video walkthrough: reads a list of videos, copied from version 1 of the datahub
 // (colonial-heritage/colonial-collections, branch main) so that version 2
 // looks the same. See v2/README.md, "Our own versions of parts".
+import yaml from 'yaml';
 import {z} from 'zod';
 
 const VideoSchema = z.object({
@@ -17,14 +18,19 @@ const WalkthroughSchema = z.object({
 
 export type Video = z.infer<typeof VideoSchema>;
 
-// The videos of a list that are filled in correctly and not switched off. A
-// video that is not filled in correctly is left out and reported, so that one
-// mistake does not take the whole walkthrough off the page.
 export function parseWalkthrough(
-  list: unknown,
+  raw: string,
   {onInvalid}: {onInvalid?: (index: number, issues: unknown) => void} = {}
 ): Video[] {
-  const parsed = WalkthroughSchema.safeParse(list);
+  let doc: unknown;
+  try {
+    doc = yaml.parse(raw);
+  } catch (err) {
+    onInvalid?.(-1, err);
+    return [];
+  }
+
+  const parsed = WalkthroughSchema.safeParse(doc);
   if (!parsed.success) {
     onInvalid?.(-1, parsed.error.issues);
     return [];

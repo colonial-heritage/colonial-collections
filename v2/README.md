@@ -15,6 +15,7 @@ keeps working.
 | `pages/en/`, `pages/nl/` | The about, FAQ, contact and roadmap pages. | `apps/researcher/src/messages/*/about.mdx`, `packages/content` |
 | `styles.css` | Our own stylesheet. The datahub loads it after its own, so these rules win: headings, links and letters set as in the first version. | written from `apps/researcher/src/app/globals.css` |
 | `parts/` | Our own versions of parts of a page; see below. | see below |
+| `build-rules.cjs` | Our own rule for the build: a `.yaml` file is read as text. The video lists need it. | the same rule in `apps/researcher/next.config.mjs` |
 | `branding/` | The logos, the icon beside the logo, the drawing in the footer and the browser icon. | `packages/ui/branding`, `apps/researcher/src/app` |
 | `datahub-version` | The one version of p-322/datahub this site is built against. | new |
 
@@ -36,7 +37,7 @@ not read anything outside this folder and the datahub.
 | `parts/own-files/search-field.tsx` | The search field on the home page. | `packages/ui/list/search-field.tsx` |
 | `parts/own-files/background.tsx` | The line drawing behind the title. | `packages/ui/branding/background.tsx` |
 | `parts/own-files/walkthrough/` | The video tutorials on the home page: the titles, and the video beside them. | `apps/researcher/src/components/walkthrough/` |
-| `parts/own-files/walkthrough/videos-en.json`, `videos-nl.json` | The list of videos, per language. | `apps/researcher/src/messages/*/walkthrough.yaml` |
+| `parts/own-files/walkthrough/en.yaml`, `nl.yaml` | The list of videos, per language. Change a title, a text or a video here. | `apps/researcher/src/messages/*/walkthrough.yaml` |
 
 The colours these files name (`consortium-blue-800` and the like) are the
 first version's palette, kept under the same names in `theme/theme.json`.
