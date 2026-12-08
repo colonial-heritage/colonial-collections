@@ -1,0 +1,47 @@
+/*
+ * Colonial Collections' own stylesheet. The datahub loads it after its own,
+ * so these rules win. They bring back how version 1 of the datahub set its
+ * text; see v2/README.md.
+ */
+
+/* Version 1 did not smooth its letters, which makes them a little heavier. */
+html {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+body {
+  line-height: 1.5;
+}
+
+/* Headings: semibold, in normal case, in the colour of the text around them.
+   The datahub sets them light, in capitals, widely spaced, in its own
+   heading colour. */
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+  color: inherit;
+}
+
+h4,
+h5,
+h6,
+strong {
+  color: inherit;
+}
+
+strong {
+  font-weight: bolder;
+}
+
+/* Links: underlined in a soft dark line, as in version 1. */
+a {
+  text-decoration-color: rgb(23 23 23 / 0.3);
+}
+
+a:hover {
+  text-decoration-color: rgb(23 23 23 / 0.6);
+}

@@ -44,5 +44,7 @@
     }
   ],
   "logo": "branding/logo-colonial-collections-datahub-beta.png",
+  "logoIcon": "branding/consortium-icon.svg",
+  "footerImage": "branding/footer-drawing.svg",
   "completeTexts": true
 }
