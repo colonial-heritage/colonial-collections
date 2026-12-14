@@ -114,7 +114,7 @@
     "noData": "Geen <subject></subject> beschikbaar",
     "identifier": "ID: {identifier}",
     "metadata": "Metadata",
-    "metadataDisclaimer": "<b>Disclaimer:</b> de hierboven weergegeven metadata kunnen onjuiste, onvolledige of bevooroordeelde informatie bevatten. Als u informatie wilt toevoegen of uw perspectief hierop wilt geven, kunt u gebruikmaken van de optie ‘Voeg uw kennis toe’, die aan de rechterkant van elk dataveld staat aangegeven.",
+    "metadataDisclaimer": "<b>Disclaimer:</b> de hieronder weergegeven metadata kunnen onjuiste, onvolledige of bevooroordeelde informatie bevatten. Als u informatie wilt toevoegen of uw perspectief hierop wilt geven, kunt u gebruikmaken van de optie ‘Voeg uw kennis toe’, die aan de rechterkant van elk dataveld staat aangegeven.",
     "name": "Titel",
     "noName": "Geen titel",
     "description": "Beschrijving",
