@@ -47,5 +47,8 @@
   "favicon": "branding/favicon.ico",
   "logoIcon": "branding/consortium-icon.svg",
   "footerImage": "branding/footer-drawing.svg",
+  "objectPage": {
+    "defaultNotice": false
+  },
   "completeTexts": true
 }

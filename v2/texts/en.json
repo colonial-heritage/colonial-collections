@@ -114,6 +114,7 @@
     "noData": "No <subject></subject> available",
     "identifier": "ID: {identifier}",
     "metadata": "Metadata",
+    "metadataDisclaimer": "<b>Disclaimer:</b> the meta data above may contain inaccurate, incomplete or biased information. If you would like to add information or an other perspective on it, please use the 'Add your narrative' option present on the right hand side of each data field.",
     "name": "Title",
     "noName":"No title",
     "description": "Description",
