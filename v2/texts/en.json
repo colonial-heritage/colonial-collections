@@ -341,7 +341,6 @@
     "cancelButton": "Cancel"
   },
   "PersonDetails": {
-    "backButton": "Back to results",
     "noEntity": "Person could not be found",
     "notImplemented": "Not implemented",
     "noData": "No Data",
@@ -508,7 +507,6 @@
     "close": "Close"
   },
   "ObjectList": {
-    "backButton": "Back to community",
     "noEntity": "List could not be found",
     "noCommunity": "Community could not be found",
     "error": "Something went wrong while fetching the list. Please try again later.",

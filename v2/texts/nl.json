@@ -341,7 +341,6 @@
     "cancelButton": "Annuleren"
   },
   "PersonDetails": {
-    "backButton": "Terug naar resultaten",
     "noEntity": "Persoon kon niet gevonden worden",
     "notImplemented": "Niet geïmplementeerd",
     "noData": "Geen gegevens",
@@ -508,7 +507,6 @@
     "close": "Sluiten"
   },
   "ObjectList": {
-    "backButton": "Terug naar community",
     "noEntity": "Lijst kon niet gevonden worden",
     "noCommunity": "Community kon niet gevonden worden",
     "error": "Er is een fout opgetreden bij het ophalen van de de lijst. Probeer het later opnieuw.",
