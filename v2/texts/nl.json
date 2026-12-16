@@ -869,6 +869,7 @@
     "overview": {
       "title": "Overzicht van deze resultaten",
       "whole": "Overzicht van de hele collectie",
+      "list": "Overzicht van de objecten in deze lijst",
       "hide": "Verbergen",
       "show": "Tonen"
     }

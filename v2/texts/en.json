@@ -869,6 +869,7 @@
     "overview": {
       "title": "Overview of these results",
       "whole": "Overview of the whole collection",
+      "list": "Overview of the objects in this list",
       "hide": "Hide",
       "show": "Show"
     }
