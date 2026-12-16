@@ -6,7 +6,21 @@
     "noEndDate": "No end date",
     "yearInputLabel": "yyyy",
     "monthInputLabel": "mm",
-    "dayInputLabel": "dd"
+    "dayInputLabel": "dd",
+    "before": "before {year}",
+    "after": "after {year}",
+    "century": "{century, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} century",
+    "centuryBeforeCommonEra": "{century, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} century BCE",
+    "decade": "{decade}s",
+    "yearRange": "{start}–{end}",
+    "yearBeforeCommonEra": "{year} BCE",
+    "approximately": "circa {date}",
+    "uncertainly": "{date}?",
+    "approximatelyAndUncertainly": "circa {date}?",
+    "spring": "spring {year}",
+    "summer": "summer {year}",
+    "autumn": "autumn {year}",
+    "winter": "winter {year}"
   },
   "Meta": {
     "title": "Colonial Collections Datahub"
@@ -23,7 +37,8 @@
     "communitiesDescription": "Upon creating an account, every individual or group of people can start their own community on this platform. A community is able to create lists of objects, bringing together their heritage. Communities can also add narratives to the objects in these collections.",
     "communitiesLink": "Below are some communities to inspire you. <link>Click here to see all the communities on the platform.</link>.",
     "howThisWorksTitle": "How does the Datahub work?",
-    "howThisWorksText": "Watch these video tutorials to learn how to use the platform — search for objects, add narratives, join communities, and more."
+    "howThisWorksText": "Watch these video tutorials to learn how to use the platform — search for objects, add narratives, join communities, and more.",
+    "error": "Something went wrong while loading the home page. Please try again later."
   },
   "ObjectSearch": {
     "title": "Search for heritage objects",
@@ -75,7 +90,8 @@
     "signIn": "Sign in",
     "datasetBrowser": "Dataset Browser",
     "researchGuide": "Research Aids",
-    "footerText": "The Colonial Collections DataHub is a project of the Colonial Collections Consortium.\n\nThe consortium is a partnership between five organizations with expertise in the field of colonial collections."
+    "footerText": "The Colonial Collections DataHub is a project of the Colonial Collections Consortium.\n\nThe consortium is a partnership between five organizations with expertise in the field of colonial collections.",
+    "datahub": "Datahub"
   },
   "LanguageSelector": {
     "nl": "Nederlands",
@@ -94,7 +110,9 @@
   "HeritageObjectCard": {
     "heritageObject": "Heritage object",
     "noImage": "No image",
-    "noName": "No title"
+    "noName": "No title",
+    "nameFallback": "No title — {kind}",
+    "identifier": "ID: {identifier}"
   },
   "ObjectDetails": {
     "backButton": "Search",
@@ -116,7 +134,7 @@
     "metadata": "Metadata",
     "metadataDisclaimer": "<b>Disclaimer:</b> the meta data below may contain inaccurate, incomplete or biased information. If you would like to add information or an other perspective on it, please use the 'Add your narrative' option present on the right hand side of each data field.",
     "name": "Title",
-    "noName":"No title",
+    "noName": "No title",
     "description": "Description",
     "locationsCreated": "Location of creation",
     "license": "License",
@@ -132,7 +150,7 @@
     "addToListSignedOutText": "If you want to add an object to a list you need to <signInLink>login</signInLink> or <signUpLink>create an account</signUpLink>.\n\nIf you have an account you can join a <communityLink>community</communityLink> to create a list.",
     "discussion": "Discussion",
     "types": "Type(s)",
-    "nameSubTitle": "A title or name given to the object by its current holder.", 
+    "nameSubTitle": "A title or name given to the object by its current holder.",
     "descriptionSubTitle": "A description of the object, its features or context.",
     "locationsCreatedSubTitle": "The location, region or part of the world where the object is from.",
     "materialsSubTitle": "What kind of materials the object consists of.",
@@ -159,7 +177,8 @@
     "pageNavigationLocalContextShort": "Local Contexts",
     "pageNavigationProvenance": "Provenance",
     "pageNavigationProvider": "Data provider",
-    "pageNavigationTop": "Top"
+    "pageNavigationTop": "Top",
+    "nameFallback": "No title — {kind}"
   },
   "LocalContextsNotices": {
     "attributionIncomplete": "Attribution Incomplete",
@@ -197,7 +216,8 @@
     "defaultLabel": "This is a standard Notice added to each object to indicate an incomplete, incorrect and/or missing attribution.",
     "addLocalContextsNoticeButton": "Add your Local Contexts Notice",
     "needAccountToAddLocalContextsNotice": "To add Local Contexts Notices to this object, you need an account.",
-    "needCommunityToAddLocalContextsNotice": "To add Local Contexts Notices to this object, you need to be part of a community."
+    "needCommunityToAddLocalContextsNotice": "To add Local Contexts Notices to this object, you need to be part of a community.",
+    "noNotices": "No notices on this object have been added by communities yet"
   },
   "LocalContextsNoticeForm": {
     "title": "Add a Local Contexts Notice",
@@ -248,14 +268,17 @@
     "addProvenanceButton": "Add provenance",
     "addProvenanceTitle": "Add provenance",
     "needAccountToAddProvenanceTitle": "To add provenance to this object you need to have an account.",
-    "needCommunityToAddProvenanceTitle": "To add provenance to this object you need to be part of a community."
+    "needCommunityToAddProvenanceTitle": "To add provenance to this object you need to be part of a community.",
+    "eventName": "Event",
+    "carriedOutBy": "Carried out by"
   },
   "ProvidedBy": {
     "name": "Provided by <name></name>",
     "community": "On behalf of <name></name> community",
     "date": "On <date></date>",
     "showCitationButton": "Show resource",
-    "citationTitle": "Resource"
+    "citationTitle": "Resource",
+    "madeWith": "Made with <link></link>"
   },
   "ProvenanceForm": {
     "TabWhat": "What happened",
@@ -365,7 +388,39 @@
     "accessibilityFacetLabel": "filter {title} on with {name}",
     "accessibilityFacetCount": "{count} results",
     "accessibilityInitLetter": "Filter within the filter items with initial letter {category}",
-    "facetJumpToResults": "Jump to results"
+    "facetJumpToResults": "Jump to results",
+    "placesDepictedFilter": "Places depicted",
+    "culturesFilter": "Cultures",
+    "search": "Search",
+    "orderChronologically": "Order by period",
+    "centuriesFilter": "Period",
+    "decadesFilter": "Decade",
+    "datePrecisionFilter": "Dating precision",
+    "dateOpennessFilter": "Date completeness",
+    "century": "{century, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} century",
+    "centuryBeforeCommonEra": "{century, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} century BCE",
+    "decade": "{decade}s",
+    "datePrecisionValue": {
+      "day": "To the day",
+      "month": "To the month",
+      "season": "To the season",
+      "year": "To the year",
+      "decade": "To the decade",
+      "century": "To the century",
+      "millennium": "To the millennium",
+      "range": "A stated range",
+      "open": "Open-ended"
+    },
+    "dateOpennessValue": {
+      "closed": "Start and end known",
+      "openStart": "Start unknown",
+      "openEnd": "End unknown",
+      "unbounded": "Neither end known"
+    },
+    "treeExpand": "Show what is under {name}",
+    "treeCollapse": "Hide what is under {name}",
+    "treeNoMatches": "No terms match your search.",
+    "treeAboutText": "These terms come from a thesaurus, so they sit inside broader ones. Choosing a broad term also finds the objects catalogued under everything below it — picking 'headgear' includes the hats. The number beside a term counts those objects too."
   },
   "Sort": {
     "dateCreatedDesc": "Date made - Descending",
@@ -403,7 +458,7 @@
     "addCommunity": "Create a community",
     "showMyCommunities": "Show only my communities"
   },
-"Community": {
+  "Community": {
     "title": "Community of",
     "backButton": "All communities",
     "noEntity": "Community could not be found",
@@ -420,15 +475,19 @@
     "error": "Something went wrong while fetching the community. Please try again later.",
     "addObjectListButton": "Add list",
     "editCommunityTitle": "Edit community",
-    "labelName":"Name",
-    "labelDescription":"Description",
+    "labelName": "Name",
+    "labelDescription": "Description",
     "editCommunitySaveButton": "Save",
     "editCommunityCancelButton": "Cancel",
     "communityUpdated": "Description has been updated",
     "communityEditServerError": "Something went wrong while updating the community. Please try again later.",
     "nameMaxLength": "Name has a maximum of 250 characters",
     "nameTooSmall": "Name is required",
-    "descriptionMaxLength": "Description has a maximum of 2000 characters"
+    "descriptionMaxLength": "Description has a maximum of 2000 characters",
+    "objectListsObjectCount": "{count, plural, =0 {No objects yet} =1 {1 object} other {# objects}}",
+    "objectListsCreatedBy": "By {name}",
+    "objectListsCreatedOn": "Created {date}",
+    "objectListsLastAdded": "Last object added {date}"
   },
   "ObjectListForm": {
     "createTitle": "Add list",
@@ -535,7 +594,15 @@
     "loot": "Loot",
     "lootDescription": "The status or condition of property having been damaged or carried off as booty in time of war or unrest.",
     "confiscated": "Confiscated",
-    "confiscatedDescription": "The status or condition of property having been taken or forfeited by a governmental or other entity in power or having authority."
+    "confiscatedDescription": "The status or condition of property having been taken or forfeited by a governmental or other entity in power or having authority.",
+    "kind": {
+      "acquisition": "Acquisition",
+      "production": "Production",
+      "transferOfCustody": "Transfer of custody",
+      "historicalEvent": "Historical event",
+      "destruction": "Destruction",
+      "activity": "Activity"
+    }
   },
   "SignedOutSlideOut": {
     "description": "With this account you can unlock more functionality of this platform. Creating an account free of charge. <link>See what else you can do with an account</link>.",
@@ -576,5 +643,290 @@
     "pageNavigationTop": "Top",
     "primarySources": "Primary sources",
     "secondarySources": "Secondary sources"
+  },
+  "Contact": {
+    "mailUs": "Mail us"
+  },
+  "SearchChips": {
+    "search": "Search",
+    "confirm": "Confirm the search",
+    "searchingFor": "Searching for:",
+    "searchText": "Search the text for “{text}…”",
+    "noTerm": "No {facet} called “{value}”. Nothing was searched; the text stays so you can correct it.",
+    "facet": {
+      "types": "Type",
+      "subjects": "Subject",
+      "locations": "Place made",
+      "materials": "Material",
+      "cultures": "Culture",
+      "placesDepicted": "Place depicted",
+      "creators": "Maker",
+      "publishers": "Museum",
+      "centuries": "Period",
+      "decades": "Decade",
+      "datePrecision": "Dating precision",
+      "dateOpenness": "Open dating"
+    },
+    "without": "{label}, without {excluded}",
+    "made": "Made {from}–{to}",
+    "madeBefore": "Made before {to}",
+    "madeFrom": "Made from {from}",
+    "madeAround": "Made around {around}: {from}–{to}",
+    "inventoryRange": "Inventory numbers {from} to {to}",
+    "open": "Open {label}",
+    "joinLabel": "Joins the chips before it with",
+    "textIs": "is in the object",
+    "is": "is",
+    "isNot": "is not",
+    "moveLeft": "Move left",
+    "moveRight": "Move right",
+    "remove": "Remove this chip",
+    "includes": "Includes the terms below it:",
+    "from": "From",
+    "to": "to",
+    "within": "An object’s dating may lie",
+    "partlyWithin": "partly within these years",
+    "entirelyWithin": "entirely within these years",
+    "openDates": "Count open dates, such as “before 1887”",
+    "uncertainDates": "Count uncertain (?) and approximate (~) dates",
+    "help": "Search help",
+    "helpTitle": "Searching the collection",
+    "termWithout": "{name} (without {excluded})",
+    "matchAnyWord": "or",
+    "matchAllWord": "and",
+    "matchLabel": "The terms of this chip",
+    "matchAny": "one of these",
+    "matchAll": "all of these",
+    "removeTerm": "Remove {name}",
+    "bce": "{year} BCE"
+  },
+  "Download": {
+    "button": "Download",
+    "formats": {
+      "csv": "CSV",
+      "xlsx": "Excel",
+      "json": "JSON"
+    },
+    "tooMany": "Narrow your search to 10,000 objects or fewer to download (now {count, number}).",
+    "sheets": {
+      "objects": "Objects",
+      "provenance": "Provenance"
+    },
+    "cutNote": "(full text available in the CSV and JSON downloads)",
+    "columns": {
+      "objects": {
+        "objectId": "Object ID",
+        "inventoryNumber": "Inventory number",
+        "name": "Name",
+        "description": "Description",
+        "types": "Types",
+        "subjects": "Subjects",
+        "materials": "Materials",
+        "techniques": "Techniques",
+        "makers": "Makers",
+        "placesMade": "Places made",
+        "inscriptions": "Inscriptions",
+        "dating": "Dating (EDTF)",
+        "earliestYear": "Earliest year",
+        "latestYear": "Latest year",
+        "museum": "Museum",
+        "objectPage": "Object page",
+        "museumPage": "Museum's page"
+      },
+      "provenance": {
+        "objectId": "Object ID",
+        "inventoryNumber": "Inventory number",
+        "eventType": "Event type",
+        "qualifier": "Qualifier",
+        "eventName": "Event name",
+        "dating": "Dating (EDTF)",
+        "earliestYear": "Earliest year",
+        "latestYear": "Latest year",
+        "transferredFrom": "Transferred from",
+        "transferredTo": "Transferred to",
+        "carriedOutBy": "Carried out by",
+        "place": "Place",
+        "description": "Description",
+        "eventId": "Event ID",
+        "startsAfter": "Starts after",
+        "endsBefore": "Ends before"
+      }
+    },
+    "language": "English",
+    "readme": {
+      "title": "Objects downloaded from {site}",
+      "search": "Search: {search}",
+      "address": "Address of the search: {address}",
+      "made": "Downloaded on: {date}",
+      "count": "Number of objects: {count, plural, one {# object} other {# objects}}",
+      "language": "Language: {language}",
+      "licence": "Licence: the data is published under CC0 1.0, dedicated to the public domain (https://creativecommons.org/publicdomain/zero/1.0/). You may use it without restriction.",
+      "filesTitle": "Files",
+      "files": {
+        "csv": "objects.csv: one row per object.\nprovenance.csv: one row per provenance event, linked to its object by the Object ID.\nBoth files follow the CSV standard (RFC 4180): separated by commas, in UTF-8. A text holding a comma, a double quote or a line break is between double quotes.",
+        "xlsx": "objects.xlsx: two sheets. {objects} has one row per object; {provenance} has one row per provenance event, linked to its object by the Object ID. Every cell is text, so numbers and dates stay as written. A text longer than an Excel cell holds (32,767 characters) is cut; the CSV and JSON downloads hold it in full.",
+        "json": "objects.json: a list of objects, each with its provenance events under \"provenance\". The keys are in English, and the event type is a code: acquisition, production, transferOfCustody, historicalEvent, destruction or activity."
+      },
+      "readingTitle": "Reading the data",
+      "several": "A cell with several values separates them with \" | \".",
+      "dating": "Dating is in the Extended Date/Time Format (EDTF), for example 1887~ (about 1887) or 1850/1900 (between 1850 and 1900). Earliest year and Latest year give its bounds as whole years.",
+      "order": "The provenance events of an object are in no particular order: their order is not settled yet. Use their dating, and Starts after and Ends before where the source gives them.",
+      "leftOut": "Not included: community contributions (Local Contexts notices among them), images and links to images. The object pages show them.",
+      "columnsTitle": "Columns",
+      "explain": {
+        "objects": {
+          "objectId": "The object's identifier in the data. It links the rows of the two tables.",
+          "inventoryNumber": "The museum's inventory number.",
+          "name": "The object's name, as the museum gives it.",
+          "description": "The museum's description of the object.",
+          "types": "What kind of object it is.",
+          "subjects": "What the object shows or is about.",
+          "materials": "What the object is made of.",
+          "techniques": "How the object was made.",
+          "makers": "Who made the object.",
+          "placesMade": "Where the object was made.",
+          "inscriptions": "Text written on the object.",
+          "dating": "When the object was made, in EDTF.",
+          "earliestYear": "The first year the dating allows, as a whole year.",
+          "latestYear": "The last year the dating allows, as a whole year.",
+          "museum": "The museum that holds the object.",
+          "objectPage": "The object's page on this site.",
+          "museumPage": "The object's page on the museum's own site, where the museum gives one."
+        },
+        "provenance": {
+          "objectId": "The object the event belongs to.",
+          "inventoryNumber": "The object's inventory number, repeated so the table can be read on its own.",
+          "eventType": "What kind of event: acquisition, production, transfer of custody, historical event, destruction or activity.",
+          "qualifier": "A closer description of the event, such as purchase or gift.",
+          "eventName": "What the source calls the event.",
+          "dating": "When the event happened, in EDTF.",
+          "earliestYear": "The first year the dating allows, as a whole year.",
+          "latestYear": "The last year the dating allows, as a whole year.",
+          "transferredFrom": "Who the object passed from.",
+          "transferredTo": "Who the object passed to.",
+          "carriedOutBy": "Who carried out the event, where nothing changed hands.",
+          "place": "Where the event happened.",
+          "description": "The source's description of the event.",
+          "eventId": "The event's identifier in the data.",
+          "startsAfter": "The event this one comes after, where the source says so.",
+          "endsBefore": "The event this one comes before, where the source says so."
+        }
+      },
+      "everything": "all objects"
+    },
+    "eventTypes": {
+      "acquisition": "Acquisition",
+      "production": "Production",
+      "transferOfCustody": "Transfer of custody",
+      "historicalEvent": "Historical event",
+      "destruction": "Destruction",
+      "activity": "Activity"
+    },
+    "heading": "Download {count, number} objects",
+    "about": "A zip with a read-me. Without community contributions and without images.",
+    "describe": {
+      "csv": "The standard, for any program",
+      "xlsx": "Numbers and dates stay as written",
+      "json": "Provenance nested per object"
+    }
+  },
+  "Results": {
+    "count": "{count, plural, one {# result} other {# results}}",
+    "all": "All objects",
+    "sort": {
+      "title": "Sort by",
+      "dateCreated": "Date made",
+      "name": "Name",
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "aToZ": "A to Z",
+      "zToA": "Z to A",
+      "current": {
+        "dateCreatedDesc": "Date made, newest first",
+        "dateCreatedAsc": "Date made, oldest first",
+        "nameAsc": "Name, A to Z",
+        "nameDesc": "Name, Z to A"
+      }
+    },
+    "view": {
+      "button": "View",
+      "layout": "Results as",
+      "grid": "Grid",
+      "list": "List",
+      "perPage": "Results per page",
+      "images": "Images",
+      "none": "No images",
+      "small": "Smaller images",
+      "large": "Larger images"
+    },
+    "overview": {
+      "title": "Overview of these results",
+      "whole": "Overview of the whole collection",
+      "hide": "Hide",
+      "show": "Show"
+    }
+  },
+  "DateBlock": {
+    "title": "Date made",
+    "from": "From",
+    "to": "to",
+    "sliderFrom": "Made from",
+    "sliderTo": "Made up to and including",
+    "undated": "{count, number} objects without a dating fall outside a date filter.",
+    "invalid": "Enter a year, such as 1850.",
+    "order": "The first year is after the last.",
+    "bce": "{year} BCE",
+    "bars": "Objects per decade, by the year their dating starts"
+  },
+  "AddToList": {
+    "button": "Add to list",
+    "disabledReason": "Sign in and join a community to add objects to a list",
+    "heading": "Add {count, plural, one {# object} other {# objects}} to a list",
+    "loading": "Loading your lists…",
+    "noLists": "No lists yet",
+    "newList": "New list",
+    "newListName": "Name of the new list",
+    "create": "Create and add",
+    "tooMany": "Narrow your search to 10,000 objects or fewer to add them to a list.",
+    "question": "Add {count, plural, one {# object} other {# objects}} to “{name}”?",
+    "alreadyIn": "{count, plural, one {# is} other {# are}} already in it.",
+    "add": "Add",
+    "cancel": "Cancel",
+    "added": "{count, plural, one {# object} other {# objects}} added to “{name}”.",
+    "wereAlreadyIn": "{count, plural, one {# was} other {# were}} already in it.",
+    "open": "Open the list",
+    "undo": "Undo",
+    "undone": "Undone: {count, plural, one {# object} other {# objects}} removed from “{name}”.",
+    "error": "The objects could not be added. Try again."
+  },
+  "PlaceTime": {
+    "title": "Where and when made, and which museum holds them",
+    "museums": "Which museum",
+    "otherMuseums": "Other museums",
+    "stepOnly": "This period only",
+    "upTo": "Up to and including this period",
+    "play": "Play",
+    "pause": "Pause",
+    "period": "Period",
+    "world": "World",
+    "onMap": "On the map in {period}: {count, number} objects",
+    "inPeriod": "<b>{inPeriod, number}</b> of the {total, number} objects in your search begin in {period}.",
+    "notOnMap": "{count, plural, one {# object has} other {# objects have}} no place of creation and {count, plural, one {is} other {are}} not on the map.",
+    "nothingToPlace": "None of the {total, number} objects in your search has a place of creation, so there is nothing to put on the map.",
+    "place": "{name}: {count, number} objects",
+    "mapLabel": "Map: {count, number} objects in {places, number} places, {period}",
+    "folded": "{period} · {count, number} objects on the map",
+    "open": "Show the overview: where and when made",
+    "openAndPlay": "Show the overview and play",
+    "trail": "Place",
+    "perCentury": "per century",
+    "perDecade": "per decade",
+    "perYear": "per year",
+    "elsewhere": "{count, plural, one {# object was} other {# objects were}} also made outside {place}. Those places are not on the map.",
+    "perMillennium": "per millennium",
+    "offTimeline": "{count, plural, one {# object in your search is} other {# objects in your search are}} not on the timeline: {reasons}.",
+    "begunEarlier": "{count, number} begun earlier",
+    "begunLater": "{count, number} begun later",
+    "noYear": "{count, number} without a dating"
   }
 }
