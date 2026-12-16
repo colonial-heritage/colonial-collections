@@ -534,7 +534,18 @@
     "removeAllButton": "Alle objecten verwijderen",
     "removed": "{count, plural, one {# object} other {# objecten}} verwijderd uit “{name}”.",
     "removeError": "Er is iets misgegaan bij het verwijderen van de objecten. Probeer het later opnieuw.",
-    "removeObject": "{name} uit deze lijst verwijderen"
+    "removeSearchHint": "Alle objecten van je zoekopdracht; zonder zoekopdracht de hele lijst",
+    "selectToRemove": "Objecten selecteren om te verwijderen",
+    "selectToRemoveHint": "Vink de objecten aan die weg moeten",
+    "selectObject": "{name} selecteren",
+    "selectedCount": "{count, plural, one {# object} other {# objecten}} geselecteerd",
+    "selectPage": "Alles op deze pagina selecteren",
+    "clearSelection": "Selectie opheffen",
+    "stopSelecting": "Stoppen met selecteren",
+    "removeSelectedQuestion": "{count, plural, one {# geselecteerd object} other {# geselecteerde objecten}} uit deze lijst verwijderen?",
+    "removeSelectedText": "{names} {count, plural, one {verdwijnt} other {verdwijnen}} uit “{name}”. {count, plural, one {Het blijft} other {Ze blijven}} in de collectie.",
+    "namesAnd": "{first} en {last}",
+    "namesMore": "{names} en nog {more}"
   },
   "UserEnrichmentForm": {
     "title": "Voeg een verhaal toe",

@@ -534,7 +534,18 @@
     "removeAllButton": "Remove all objects",
     "removed": "{count, plural, one {# object} other {# objects}} removed from “{name}”.",
     "removeError": "Something went wrong while removing the objects. Please try again later.",
-    "removeObject": "Remove {name} from this list"
+    "removeSearchHint": "All objects of your search; with no search, the whole list",
+    "selectToRemove": "Select objects to remove",
+    "selectToRemoveHint": "Tick the objects that should go",
+    "selectObject": "Select {name}",
+    "selectedCount": "{count, plural, one {# object} other {# objects}} selected",
+    "selectPage": "Select all on this page",
+    "clearSelection": "Clear selection",
+    "stopSelecting": "Stop selecting",
+    "removeSelectedQuestion": "Remove {count, plural, one {# selected object} other {# selected objects}} from this list?",
+    "removeSelectedText": "{names} {count, plural, one {leaves} other {leave}} “{name}”. {count, plural, one {It stays} other {They stay}} in the collection.",
+    "namesAnd": "{first} and {last}",
+    "namesMore": "{names} and {more} more"
   },
   "UserEnrichmentForm": {
     "title": "Add a narrative",
