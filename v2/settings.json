@@ -50,5 +50,6 @@
   "objectPage": {
     "defaultNotice": false
   },
+  "objectHistory": true,
   "completeTexts": true
 }

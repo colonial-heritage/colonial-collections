@@ -928,5 +928,28 @@
     "begunEarlier": "{count, number} begun earlier",
     "begunLater": "{count, number} begun later",
     "noYear": "{count, number} without a dating"
+  },
+  "History": {
+    "title": "History",
+    "link": "History",
+    "back": "Back to your search results",
+    "count": "{count, plural, one {# object} other {# objects}}",
+    "introOn": "The objects you have viewed, newest first. They are kept only in this browser: you will not see them on another computer, in a private window, or after clearing your browser's data.",
+    "introOff": "Switch your history on to find the objects you view again later. They are kept only in this browser and never sent to us.",
+    "switch": "Keep the objects I view in this browser",
+    "clearAll": "Clear all",
+    "clearQuestion": "Clear {count, plural, one {# object} other {# objects}}?",
+    "clear": "Clear",
+    "cancel": "Cancel",
+    "keep": "Keep",
+    "offTitle": "Turn off history",
+    "offQuestion": "No new objects will be kept. What should happen to the {count, plural, one {# object} other {# objects}} kept?",
+    "viewed": "Viewed",
+    "object": "Object",
+    "museum": "Museum",
+    "identifier": "Inventory number",
+    "today": "Today",
+    "remove": "Remove {name} from your history",
+    "unavailable": "This browser does not let us keep anything here, for example in a private window. Your history cannot be kept here."
   }
 }
