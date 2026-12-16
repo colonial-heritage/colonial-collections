@@ -112,7 +112,7 @@
     "noImage": "No image",
     "noName": "No title",
     "nameFallback": "No title — {kind}",
-    "identifier": "ID: {identifier}"
+    "identifier": "Inv.Nr.: {identifier}"
   },
   "ObjectDetails": {
     "backButton": "Search",

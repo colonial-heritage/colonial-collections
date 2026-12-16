@@ -112,7 +112,7 @@
     "noImage": "Geen afbeelding",
     "noName": "Geen titel",
     "nameFallback": "Geen titel — {kind}",
-    "identifier": "ID: {identifier}"
+    "identifier": "Inv.Nr.: {identifier}"
   },
   "ObjectDetails": {
     "backButton": "Zoeken",
