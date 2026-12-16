@@ -518,7 +518,6 @@
     "deleteQuestion": "Weet u zeker dat u de lijst wilt verwijderen?",
     "confirmDeleteButton": "Ja, verwijder lijst",
     "cancelButton": "Annuleren",
-    "back": "Terug",
     "listOf": "Lijst van",
     "searchInList": "Zoeken in deze lijst",
     "listCount": "{count, plural, one {# object} other {# objecten}}",
@@ -949,7 +948,6 @@
   "History": {
     "title": "Geschiedenis",
     "link": "Geschiedenis",
-    "back": "Terug naar je zoekresultaten",
     "count": "{count, plural, one {# object} other {# objecten}}",
     "introOn": "De objecten die je hebt bekeken, nieuwste eerst. Ze staan alleen in deze browser: op een andere computer, in een privévenster of na het wissen van je browsergegevens zie je ze niet.",
     "introOff": "Zet je geschiedenis aan om de objecten die je bekijkt later terug te vinden. Ze worden alleen in deze browser bewaard en nooit naar ons gestuurd.",
@@ -968,5 +966,15 @@
     "today": "Vandaag",
     "remove": "{name} uit je geschiedenis verwijderen",
     "unavailable": "Deze browser staat niet toe dat we hier iets bewaren, bijvoorbeeld in een privévenster. Je geschiedenis kan hier niet worden bijgehouden."
+  },
+  "Back": {
+    "search": "Terug naar je zoekresultaten",
+    "list": "Terug naar de lijst “{name}”",
+    "history": "Terug naar je geschiedenis",
+    "community": "Terug naar {name}",
+    "communities": "Terug naar alle communities",
+    "home": "Terug naar de startpagina",
+    "object": "Terug naar “{name}”",
+    "toSearch": "Naar zoeken"
   }
 }

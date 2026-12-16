@@ -518,7 +518,6 @@
     "deleteQuestion": "Are you sure you want to delete the list?",
     "confirmDeleteButton": "Yes, delete list",
     "cancelButton": "Cancel",
-    "back": "Back",
     "listOf": "List of",
     "searchInList": "Search in this list",
     "listCount": "{count, plural, one {# object} other {# objects}}",
@@ -949,7 +948,6 @@
   "History": {
     "title": "History",
     "link": "History",
-    "back": "Back to your search results",
     "count": "{count, plural, one {# object} other {# objects}}",
     "introOn": "The objects you have viewed, newest first. They are kept only in this browser: you will not see them on another computer, in a private window, or after clearing your browser's data.",
     "introOff": "Switch your history on to find the objects you view again later. They are kept only in this browser and never sent to us.",
@@ -968,5 +966,15 @@
     "today": "Today",
     "remove": "Remove {name} from your history",
     "unavailable": "This browser does not let us keep anything here, for example in a private window. Your history cannot be kept here."
+  },
+  "Back": {
+    "search": "Back to your search results",
+    "list": "Back to the list “{name}”",
+    "history": "Back to your history",
+    "community": "Back to {name}",
+    "communities": "Back to all communities",
+    "home": "Back to the home page",
+    "object": "Back to “{name}”",
+    "toSearch": "To search"
   }
 }
