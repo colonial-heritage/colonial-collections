@@ -527,7 +527,22 @@
     "deleteListError": "Er is iets misgegaan bij het verwijderen van de lijst. Probeer het later opnieuw.",
     "deleteQuestion": "Weet u zeker dat u de lijst wilt verwijderen?",
     "confirmDeleteButton": "Ja, verwijder lijst",
-    "cancelButton": "Annuleren"
+    "cancelButton": "Annuleren",
+    "back": "Terug",
+    "listOf": "Lijst van",
+    "searchInList": "Zoeken in deze lijst",
+    "listCount": "{count, plural, one {# object} other {# objecten}}",
+    "listCountOf": "van {total, plural, one {# object} other {# objecten}}",
+    "removeFromList": "Uit lijst verwijderen",
+    "removeQuestion": "{count, plural, one {# object} other {# objecten}} uit deze lijst verwijderen?",
+    "removeText": "De objecten van je zoekopdracht verdwijnen uit “{name}”. Ze blijven in de collectie; {rest, plural, =0 {er blijven geen andere objecten} one {het andere object blijft} other {de andere # objecten blijven}} in de lijst.",
+    "removeButton": "{count, plural, one {# object} other {# objecten}} verwijderen",
+    "removeAllQuestion": "{count, plural, one {Het ene object uit deze lijst verwijderen?} other {Alle # objecten uit deze lijst verwijderen?}}",
+    "removeAllText": "De lijst “{name}” blijft bestaan, maar is daarna leeg. De objecten blijven in de collectie.",
+    "removeAllButton": "Alle objecten verwijderen",
+    "removed": "{count, plural, one {# object} other {# objecten}} verwijderd uit “{name}”.",
+    "removeError": "Er is iets misgegaan bij het verwijderen van de objecten. Probeer het later opnieuw.",
+    "removeObject": "{name} uit deze lijst verwijderen"
   },
   "UserEnrichmentForm": {
     "title": "Voeg een verhaal toe",

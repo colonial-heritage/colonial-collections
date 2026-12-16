@@ -527,7 +527,22 @@
     "deleteListError": "Something went wrong while deleting the list. Please try again later.",
     "deleteQuestion": "Are you sure you want to delete the list?",
     "confirmDeleteButton": "Yes, delete list",
-    "cancelButton": "Cancel"
+    "cancelButton": "Cancel",
+    "back": "Back",
+    "listOf": "List of",
+    "searchInList": "Search in this list",
+    "listCount": "{count, plural, one {# object} other {# objects}}",
+    "listCountOf": "of {total, plural, one {# object} other {# objects}}",
+    "removeFromList": "Remove from list",
+    "removeQuestion": "Remove {count, plural, one {# object} other {# objects}} from this list?",
+    "removeText": "The objects of your search leave “{name}”. They stay in the collection; {rest, plural, =0 {no other objects stay} one {the other object stays} other {the other # objects stay}} in the list.",
+    "removeButton": "Remove {count, plural, one {# object} other {# objects}}",
+    "removeAllQuestion": "{count, plural, one {Remove the one object from this list?} other {Remove all # objects from this list?}}",
+    "removeAllText": "The list “{name}” stays, but is empty afterwards. The objects stay in the collection.",
+    "removeAllButton": "Remove all objects",
+    "removed": "{count, plural, one {# object} other {# objects}} removed from “{name}”.",
+    "removeError": "Something went wrong while removing the objects. Please try again later.",
+    "removeObject": "Remove {name} from this list"
   },
   "UserEnrichmentForm": {
     "title": "Add a narrative",
