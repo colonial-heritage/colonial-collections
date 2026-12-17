@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Koloniale Collecties — archief / archive</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 72rem; padding: 0 1rem; color: #1a1a1a; }
+      .note { color: #555; }
+      h1 { font-size: 1.1rem; font-family: ui-monospace, monospace; word-break: break-all; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid #ddd; word-break: break-word; }
+      th { border-bottom: 2px solid #999; }
+      .lang { color: #777; font-size: 0.8em; margin-left: 0.4em; }
+    </style>
+  </head>
+  <body>
+    <main id="archive"></main>
+    <script>
+      // The archive of Colonial Collections version 1: every ARK v1 minted shows
+      // the triples it had in v1's knowledge graph (spec of 2026-12-17). The
+      // datahub serves this page for every /ark: address; the data comes from
+      // one file per three first characters of the ARK's name.
+      globalThis.archive = (() => {
+        const NAAN = '27023';
+        const DATA = 'https://colonialcollections-nl-s3-001.p-322.com/v1/archive/';
+        const OWN = 'https://n2t.net/ark:/' + NAAN + '/';
+        const NOTE_NL = 'Gearchiveerd record uit Koloniale Collecties versie 1, stand van 17 december 2026';
+        const NOTE_EN = 'Archived record from Colonial Collections version 1, as of 17 December 2026';
+        const ABSENT_NL = 'Deze identifier staat niet in het archief';
+        const ABSENT_EN = 'This identifier is not in the archive';
+
+        const escape = text =>
+          String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+
+        // /ark:/27023/<name> or /ark:27023/<name>; anything after the name is ignored.
+        function parseArk(pathname) {
+          const match = /^\/ark:\/?(\d+)\/([^/?#]+)/.exec(pathname);
+          return match ? {naan: match[1], name: match[2]} : null;
+        }
+
+        function fileFor(ark) {
+          return ark && ark.naan === NAAN ? DATA + ark.name.slice(0, 3) + '.json' : null;
+        }
+
+        function link(iri) {
+          const href = iri.startsWith(OWN) ? '/ark:/' + NAAN + '/' + iri.slice(OWN.length) : iri;
+          return '<a href="' + escape(href) + '">' + escape(iri) + '</a>';
+        }
+
+        function value([, kind, text, extra]) {
+          if (kind === 'iri') return link(text);
+          if (kind === 'literal' && extra && !extra.includes(':')) {
+            return escape(text) + ' <span class="lang">' + escape(extra) + '</span>';
+          }
+          return escape(text);
+        }
+
+        const absent = () =>
+          '<p>' + ABSENT_NL + '</p>\n<p>' + ABSENT_EN + '</p>';
+
+        async function render(pathname, fetchJson) {
+          const ark = parseArk(pathname);
+          const file = fileFor(ark);
+          if (!file) return absent();
+          let data = null;
+          try {
+            data = await fetchJson(file);
+          } catch {
+            data = null;
+          }
+          const rows = data && Object.prototype.hasOwnProperty.call(data, ark.name) ? data[ark.name] : null;
+          if (!rows) return absent();
+          return [
+            '<p class="note">' + NOTE_NL + '<br>' + NOTE_EN + '</p>',
+            '<h1>ark:/' + NAAN + '/' + escape(ark.name) + '</h1>',
+            '<table>',
+            '<tr><th>Property</th><th>Value</th></tr>',
+            ...rows.map(row => '<tr><td>' + link(row[0]) + '</td><td>' + value(row) + '</td></tr>'),
+            '</table>',
+          ].join('\n');
+        }
+
+        return {parseArk, fileFor, render};
+      })();
+
+      if (typeof document !== 'undefined') {
+        globalThis.archive
+          .render(location.pathname, async url => {
+            const response = await fetch(url);
+            return response.ok ? response.json() : null;
+          })
+          .then(html => {
+            document.getElementById('archive').innerHTML = html;
+          });
+      }
+    </script>
+  </body>
+</html>
