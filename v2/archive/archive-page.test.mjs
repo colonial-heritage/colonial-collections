@@ -69,8 +69,9 @@ const fetchOf = data => {
   };
   return {asked, fetchJson};
 };
-const show = async (data, path = `/ark:/27023/${TM01}`, hash = '') =>
-  archive.render(path, fetchOf(data).fetchJson, hash);
+// Every page is in one language (owner, 2026-12-18): English unless asked.
+const show = async (data, path = `/ark:/27023/${TM01}`, hash = '', lang = 'en') =>
+  archive.render(path, fetchOf(data).fetchJson, hash, '', lang);
 
 // The panels, cut out of the page's HTML.
 const left = out => out.match(/<div class="entity">([\s\S]*?)<\/div>\s*<div class="properties">/)?.[1] ?? '';
@@ -120,21 +121,28 @@ test('the full n2t address is shown, as a link', async () => {
   assert.ok(left(await show({[TM01]: entry()})).includes(`<a href="${ARK}${TM01}">${ARK}${TM01}</a>`));
 });
 
-test('an object shows the PID of its data provider in the left panel', async () => {
+test('an object shows the PID of its data provider in the left panel, in English', async () => {
   const out = left(await show({[TM01]: entry(rows, HANDLE, true)}));
 
-  assert.ok(out.includes('Persistente identifier van de bronhouder'));
   assert.ok(out.includes('Persistent identifier of the data provider'));
+  assert.doesNotMatch(out, /Persistente identifier|object this record belongs to/);
   assert.ok(out.includes(`<a href="${HANDLE}">${HANDLE}</a>`));
-  assert.doesNotMatch(out, /object waartoe|object this record belongs to/);
 });
 
-test('a part shows the PID of the object it belongs to', async () => {
-  const out = left(await show({[TM01]: entry(rows, HANDLE, false)}));
+test('an object shows the PID of its data provider, in Dutch', async () => {
+  const out = left(await show({[TM01]: entry(rows, HANDLE, true)}, undefined, '', 'nl'));
 
-  assert.ok(out.includes('Persistente identifier van de bronhouder van het object waartoe dit record behoort'));
-  assert.ok(out.includes('Persistent identifier of the data provider of the object this record belongs to'));
-  assert.ok(out.includes(`<a href="${HANDLE}">${HANDLE}</a>`));
+  assert.ok(out.includes('Persistente identifier van de bronhouder'));
+  assert.doesNotMatch(out, /Persistent identifier|object waartoe/);
+});
+
+test('a part shows the PID of the object it belongs to, in either language', async () => {
+  const en = left(await show({[TM01]: entry(rows, HANDLE, false)}));
+  const nl = left(await show({[TM01]: entry(rows, HANDLE, false)}, undefined, '', 'nl'));
+
+  assert.ok(en.includes('Persistent identifier of the data provider of the object this record belongs to'));
+  assert.ok(nl.includes('Persistente identifier van de bronhouder van het object waartoe dit record behoort'));
+  assert.ok(en.includes(`<a href="${HANDLE}">${HANDLE}</a>`));
 });
 
 test('without a PID there is no PID block', async () => {
@@ -203,31 +211,46 @@ const CONTACT_NL =
 const CONTACT_EN =
   'Contact the Colonial Collections Consortium desk at &lt;CAMIEL EMAIL&gt; for more information.';
 
-test('the notice is above the panels, in Dutch and in English', async () => {
+test('an English page has the English notice above the panels, and no Dutch', async () => {
   const out = await show({[TM01]: entry()});
 
-  assert.ok(out.includes(NOTICE_NL));
   assert.ok(out.includes(NOTICE_EN));
+  assert.ok(!out.includes(NOTICE_NL));
   assert.ok(out.indexOf(NOTICE_EN) < out.indexOf('<div class="entity">'));
   assert.doesNotMatch(out, /Gearchiveerd record|Archived record|<table/);
 });
 
-test('the contact line is on a record, in Dutch and in English', async () => {
-  const out = await show({[TM01]: entry()});
+test('a Dutch page has the Dutch notice, and no English', async () => {
+  const out = await show({[TM01]: entry()}, undefined, '', 'nl');
 
-  assert.ok(out.includes(CONTACT_NL));
-  assert.ok(out.includes(CONTACT_EN));
+  assert.ok(out.includes(NOTICE_NL));
+  assert.ok(!out.includes(NOTICE_EN));
+});
+
+test('the contact line is in the language of the page', async () => {
+  const en = await show({[TM01]: entry()});
+  const nl = await show({[TM01]: entry()}, undefined, '', 'nl');
+
+  assert.ok(en.includes(CONTACT_EN) && !en.includes(CONTACT_NL));
+  assert.ok(nl.includes(CONTACT_NL) && !nl.includes(CONTACT_EN));
 });
 
 // ---- not in the archive -------------------------------------------------------------
 
 const notInArchive = out => {
-  assert.ok(out.includes('Deze identifier staat niet in het archief'));
   assert.ok(out.includes('This identifier is not in the archive'));
-  assert.ok(out.includes(CONTACT_NL));
+  assert.ok(!out.includes('Deze identifier staat niet in het archief'));
   assert.ok(out.includes(CONTACT_EN));
   assert.doesNotMatch(out, /class="entity"/);
 };
+
+test('"not in the archive" in Dutch on a Dutch page', async () => {
+  const out = await show({}, undefined, '', 'nl');
+
+  assert.ok(out.includes('Deze identifier staat niet in het archief'));
+  assert.ok(!out.includes('This identifier is not in the archive'));
+  assert.ok(out.includes(CONTACT_NL));
+});
 
 test('an ARK that is not in its file is not in the archive', async () => {
   notInArchive(await show({[TM01]: entry()}, '/ark:/27023/352fffffffffffffffffffffffffffff'));
@@ -285,9 +308,11 @@ test('the page has the datahub header, with the logo linking to the datahub', ()
   );
 });
 
-test('the page has the datahub footer, with the consortium sentence in both languages', () => {
-  assert.match(html, /<footer[\s\S]*De Colonial Collections DataHub is een project van het Colonial Collections Consortium\./);
-  assert.match(html, /<footer[\s\S]*The Colonial Collections DataHub is a project of the Colonial Collections Consortium\./);
+test('the footer has no text', () => {
+  const footer = html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)[1];
+
+  assert.doesNotMatch(footer, /<p[ >]/);
+  assert.equal(footer.replace(/<svg[\s\S]*<\/svg>/, '').replace(/<[^>]*>/g, '').trim(), '');
 });
 
 test('the page uses the colours of the datahub', () => {
@@ -300,17 +325,60 @@ test('the page uses the colours of the datahub', () => {
 
 const SUNSET_NL = "Deze archiefpagina's blijven beschikbaar tot 1 januari 2029.";
 const SUNSET_EN = 'These archive pages will remain available until 1 January 2029.';
-const sunset = out => {
-  assert.ok(out.includes(SUNSET_NL.replace("'", '&#39;')) || out.includes(SUNSET_NL));
-  assert.ok(out.includes(SUNSET_EN));
-};
 
-test('a record carries the sunset line, in Dutch and in English', async () => {
-  sunset(await show({[TM01]: entry()}));
+test('the sunset bar sits directly under the header, the full width, with no close button', () => {
+  const after = html.slice(html.indexOf('</header>') + '</header>'.length).trimStart();
+  const bar = after.match(/^<div class="sunset" id="sunset">([\s\S]*?)<\/div>/);
+
+  assert.ok(bar, 'the first thing after the header is the sunset bar');
+  assert.doesNotMatch(bar[1], /<button|close|sluit/i);
 });
 
-test('the "not in the archive" page carries the sunset line too', async () => {
-  sunset(await show({}));
+test('the sunset text is in the language of the page', () => {
+  assert.equal(archive.texts('nl').sunset, SUNSET_NL);
+  assert.equal(archive.texts('en').sunset, SUNSET_EN);
+});
+
+test('the sunset text is no longer in the record itself', async () => {
+  const out = await show({[TM01]: entry()});
+
+  assert.ok(!out.includes(SUNSET_EN) && !out.includes('1 January 2029'));
+});
+
+// ---- the language (owner, 2026-12-18) ------------------------------------------------
+// The browser's language decides on every page load: Dutch for nl, English for
+// anything else. A toggle NL | EN in the header switches the page in view; it is
+// kept nowhere, not in the address and not in the browser.
+
+test('a Dutch browser gets Dutch', () => {
+  for (const lang of ['nl', 'nl-NL', 'nl-BE', 'NL']) {
+    assert.equal(archive.languageOf(lang), 'nl', lang);
+  }
+});
+
+test('any other browser gets English', () => {
+  for (const lang of ['en', 'en-GB', 'de', 'fr-FR', '', undefined]) {
+    assert.equal(archive.languageOf(lang), 'en', String(lang));
+  }
+});
+
+test('the header has a toggle NL | EN that switches without leaving the page', () => {
+  const header = html.match(/<header[^>]*>([\s\S]*?)<\/header>/)[1];
+
+  assert.match(header, /<button type="button" data-lang="nl"[^>]*>NL<\/button>/);
+  assert.match(header, /<button type="button" data-lang="en"[^>]*>EN<\/button>/);
+});
+
+test('nothing is kept: no storage and no change to the address', () => {
+  assert.doesNotMatch(script, /localStorage|sessionStorage|document\.cookie|history\.(push|replace)State|location\.search/);
+});
+
+test('the header has a Datahub button to the datahub in the language of the page', () => {
+  const header = html.match(/<header[^>]*>([\s\S]*?)<\/header>/)[1];
+
+  assert.match(header, /<a [^>]*id="datahub"[^>]*>Datahub<\/a>/);
+  assert.equal(archive.datahubUrl('nl'), 'https://v2.colonialcollections.nl/nl');
+  assert.equal(archive.datahubUrl('en'), 'https://v2.colonialcollections.nl/en');
 });
 
 // ---- data.colonialcollections.nl: the v1 datasets (owner, 2026-12-18) --------------
@@ -366,11 +434,20 @@ test('nothing is fetched for the dataset pages', async () => {
   assert.deepEqual(asked, []);
 });
 
-test('the dataset pages carry the notice, the sunset line and the contact line', async () => {
-  const out = await onData('/');
-  assert.ok(out.includes(NOTICE_NL) && out.includes(NOTICE_EN));
-  sunset(out);
-  assert.ok(out.includes(CONTACT_NL) && out.includes(CONTACT_EN));
+test('the dataset pages carry the notice and the contact line in the language of the page', async () => {
+  const en = await onData('/');
+  const nl = await archive.render('/', fetchOf({}).fetchJson, '', DATA_HOST, 'nl');
+
+  assert.ok(en.includes(NOTICE_EN) && en.includes(CONTACT_EN) && !en.includes(NOTICE_NL));
+  assert.ok(nl.includes(NOTICE_NL) && nl.includes(CONTACT_NL) && !nl.includes(NOTICE_EN));
+});
+
+test('the labels of a dataset are in the language of the page', async () => {
+  const en = await onData('/nmvw/thesaurus');
+  const nl = await archive.render('/nmvw/thesaurus', fetchOf({}).fetchJson, '', DATA_HOST, 'nl');
+
+  assert.match(en, /<dt>Triples<\/dt>[\s\S]*<dt>Licence<\/dt>[\s\S]*<dt>Download<\/dt>/);
+  assert.match(nl, /<dt>Tripels<\/dt>[\s\S]*<dt>Licentie<\/dt>[\s\S]*<dt>Download<\/dt>/);
 });
 
 test('an ARK on the dataset name is still shown as an ARK', async () => {
@@ -402,10 +479,9 @@ test('any other address on the api name shows the list', async () => {
   assert.equal(names(await onApi('/accounts?limit=500')).length, 5);
 });
 
-test('the api name carries the notice, the sunset line and the contact line', async () => {
+test('the api name carries the notice and the contact line', async () => {
   const out = await onApi('/');
   assert.ok(out.includes(NOTICE_EN));
-  sunset(out);
   assert.ok(out.includes(CONTACT_EN));
 });
 
