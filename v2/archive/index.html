@@ -18,24 +18,28 @@
       .notice { background: hsl(216, 35%, 97%); border-left: 4px solid hsl(145, 65%, 40%); padding: 0.75rem 1rem; margin-bottom: 0.5rem; }
       .notice p { margin: 0.25rem 0; }
       .contact { margin: 0 0 1.5rem; font-size: 0.95rem; }
-      .record { display: flex; border: 1px solid hsl(216, 35%, 80%); border-radius: 0.5rem; overflow: hidden; }
-      .entity { flex: 0 0 38%; background: #082154; color: #fff; padding: 2rem; }
-      .entity h1 { margin: 0 0 1rem; font-size: 1.75rem; line-height: 1.2; font-weight: 600; word-break: break-all; color: #fff; }
-      .entity a { color: #fff; word-break: break-all; }
-      .entity .type { display: inline-block; background: hsl(216, 35%, 94%); color: #082154; font-weight: 600; letter-spacing: 0.03em; padding: 0.2rem 0.6rem; border-radius: 0.35rem; margin: 0 0.4rem 1rem 0; }
-      .entity .pid { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid hsl(216, 35%, 40%); }
-      .entity .pid p { margin: 0 0 0.35rem; font-size: 0.9rem; color: hsl(216, 35%, 88%); }
-      .properties { flex: 1; background: hsl(216, 35%, 97%); padding: 1.5rem 2rem; }
-      .property { margin-bottom: 1.25rem; }
-      .property h2 { margin: 0 0 0.35rem; font-size: 1rem; font-weight: 600; color: hsl(220, 82%, 20%); word-break: break-word; }
-      .chip { display: inline-block; background: hsl(216, 35%, 90%); color: hsl(216, 35%, 25%); padding: 0.3rem 0.7rem; border-radius: 0.4rem; margin: 0 0.4rem 0.4rem 0; text-decoration: none; word-break: break-word; }
-      a.chip:hover { background: hsl(216, 35%, 84%); text-decoration: underline; }
+      /* The record: the entity on the left, its properties on the right, as
+         in Triply's browser so the view is recognisable, but in the datahub's
+         own manner: a light panel with a green rule, properties as rows. */
+      .record { display: flex; gap: 2rem; align-items: flex-start; }
+      .entity { flex: 0 0 32%; background: hsl(216, 35%, 97%); border-top: 4px solid hsl(145, 65%, 40%); border-radius: 0 0 0.5rem 0.5rem; padding: 1.5rem; }
+      .entity h1 { margin: 0 0 0.75rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.15rem; line-height: 1.4; font-weight: 600; word-break: break-all; color: hsl(220, 82%, 20%); }
+      .entity a { word-break: break-all; font-size: 0.9rem; }
+      .entity .type { display: inline-block; border: 1px solid hsl(216, 35%, 60%); color: hsl(216, 35%, 40%); font-size: 0.8rem; letter-spacing: 0.04em; padding: 0.1rem 0.5rem; border-radius: 1rem; margin: 0 0.4rem 0.75rem 0; }
+      .entity .pid { margin-top: 1.25rem; background: #fff; border-left: 3px solid #082154; padding: 0.75rem 1rem; }
+      .entity .pid p { margin: 0 0 0.35rem; font-size: 0.85rem; color: hsl(216, 35%, 40%); }
+      .properties { flex: 1; border-top: 1px solid hsl(216, 35%, 80%); }
+      .property { display: grid; grid-template-columns: minmax(10rem, 16rem) 1fr; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid hsl(216, 35%, 88%); }
+      .property h2 { margin: 0; font-size: 0.85rem; font-weight: 500; color: hsl(216, 35%, 40%); word-break: break-word; }
+      .chip { display: inline-block; margin: 0 1rem 0.2rem 0; word-break: break-word; color: hsl(216, 35%, 25%); }
+      a.chip { color: #22609D; text-decoration: none; border-bottom: 1px solid hsl(216, 35%, 80%); }
+      a.chip:hover { border-bottom-color: #22609D; }
       .lang { color: hsl(216, 35%, 52%); font-size: 0.8em; margin-left: 0.3em; }
       .absent p { margin: 0.25rem 0; font-size: 1.1rem; }
       footer { position: relative; background: #082154; color: hsl(216, 35%, 88%); padding: 2rem 1.5rem 6rem; margin-top: 3rem; overflow: hidden; }
       footer p { position: relative; max-width: 40rem; margin: 0 0 0.75rem; font-size: 0.9rem; }
       footer svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; opacity: 0.15; }
-      @media (max-width: 48rem) { .record { flex-direction: column; } .entity { flex: none; } }
+      @media (max-width: 48rem) { .record { flex-direction: column; } .entity { flex: none; width: 100%; } .property { grid-template-columns: 1fr; gap: 0.2rem; } }
     </style>
   </head>
   <body>
@@ -161,9 +165,9 @@
             order
               .map(
                 property =>
-                  '<div class="property"><h2>' + escape(heading(property)) + '</h2>' +
+                  '<div class="property"><h2>' + escape(heading(property)) + '</h2><div class="values">' +
                   groups.get(property).map(row => chip(row, entry.labels || {})).join('') +
-                  '</div>'
+                  '</div></div>'
               )
               .join('') +
             '</div>'
