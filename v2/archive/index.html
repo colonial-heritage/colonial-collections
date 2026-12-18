@@ -64,7 +64,11 @@
         const absent = () =>
           '<p>' + ABSENT_NL + '</p>\n<p>' + ABSENT_EN + '</p>';
 
-        async function render(pathname, fetchJson) {
+        // The v1 nanopublication vocabulary has names with a fragment
+        // (…#Nanopub). A browser never sends the part after # to the server,
+        // so it comes from the address here: the name with its fragment if the
+        // archive has that, otherwise the name alone.
+        async function render(pathname, fetchJson, hash = '') {
           const ark = parseArk(pathname);
           const file = fileFor(ark);
           if (!file) return absent();
@@ -74,11 +78,14 @@
           } catch {
             data = null;
           }
-          const rows = data && Object.prototype.hasOwnProperty.call(data, ark.name) ? data[ark.name] : null;
-          if (!rows) return absent();
+          const has = key => data && Object.prototype.hasOwnProperty.call(data, key);
+          const withFragment = hash.length > 1 ? ark.name + hash : null;
+          const name = withFragment && has(withFragment) ? withFragment : ark.name;
+          if (!has(name)) return absent();
+          const rows = data[name];
           return [
             '<p class="note">' + NOTE_NL + '<br>' + NOTE_EN + '</p>',
-            '<h1>ark:/' + NAAN + '/' + escape(ark.name) + '</h1>',
+            '<h1>ark:/' + NAAN + '/' + escape(name) + '</h1>',
             '<table>',
             '<tr><th>Property</th><th>Value</th></tr>',
             ...rows.map(row => '<tr><td>' + link(row[0]) + '</td><td>' + value(row) + '</td></tr>'),
@@ -90,14 +97,23 @@
       })();
 
       if (typeof document !== 'undefined') {
-        globalThis.archive
-          .render(location.pathname, async url => {
-            const response = await fetch(url);
-            return response.ok ? response.json() : null;
-          })
-          .then(html => {
-            document.getElementById('archive').innerHTML = html;
-          });
+        const show = () =>
+          globalThis.archive
+            .render(
+              location.pathname,
+              async url => {
+                const response = await fetch(url);
+                return response.ok ? response.json() : null;
+              },
+              location.hash
+            )
+            .then(html => {
+              document.getElementById('archive').innerHTML = html;
+            });
+        show();
+        // A link from one vocabulary term to another changes only the part
+        // after #, which does not load the page again.
+        window.addEventListener('hashchange', show);
       }
     </script>
   </body>

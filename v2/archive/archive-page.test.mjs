@@ -170,3 +170,44 @@ test('an ARK of another NAAN is not in the archive, and nothing is fetched', asy
   notInArchive(await archive.render('/ark:/48229/p322:blog:01HX', fetchJson));
   assert.deepEqual(asked, []);
 });
+
+// The v1 nanopublication vocabulary: 22 ARKs whose name carries a fragment,
+// such as 9819f32405815dc7f2e0ecd9d8a9e604#Nanopub (measured in the split of
+// 2026-12-18). A browser never sends the part after # to the server, so the
+// page reads it from the address itself (owner, 2026-12-18).
+const VOCAB = '9819f32405815dc7f2e0ecd9d8a9e604';
+const TYPE_OF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
+
+test('a name with a fragment is looked up with its fragment', async () => {
+  const {asked, fetchJson} = fetchOf({[`${VOCAB}#Nanopub`]: rows});
+  const out = await archive.render(`/ark:/27023/${VOCAB}`, fetchJson, '#Nanopub');
+
+  assert.deepEqual(asked, [`${DATA}981.json`]);
+  assert.match(out, /<table/);
+  assert.ok(out.includes(`ark:/27023/${VOCAB}#Nanopub`));
+});
+
+test('without a fragment the name alone is shown: the vocabulary itself', async () => {
+  const {fetchJson} = fetchOf({[VOCAB]: rows.slice(0, 1), [`${VOCAB}#Nanopub`]: rows});
+  const out = await archive.render(`/ark:/27023/${VOCAB}`, fetchJson, '');
+
+  assert.equal((out.match(/<tr>/g) ?? []).length, 2);
+  assert.ok(!out.includes('#Nanopub'));
+});
+
+test('a fragment the archive does not have falls back to the name alone', async () => {
+  const {fetchJson} = fetchOf({[TM01]: rows});
+  const out = await archive.render(`/ark:/27023/${TM01}`, fetchJson, '#top');
+
+  assert.equal((out.match(/<tr>/g) ?? []).length, rows.length + 1);
+});
+
+test('a link to a vocabulary term keeps its fragment', async () => {
+  const withTerm = [
+    [TYPE_OF, 'iri', `https://n2t.net/ark:/27023/${VOCAB}#creator`, ''],
+  ];
+  const {fetchJson} = fetchOf({[TM01]: withTerm});
+  const out = await archive.render(`/ark:/27023/${TM01}`, fetchJson);
+
+  assert.ok(out.includes(`href="/ark:/27023/${VOCAB}#creator"`));
+});
