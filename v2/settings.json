@@ -50,5 +50,6 @@
   "objectPage": {
     "defaultNotice": false
   },
-  "completeTexts": true
+  "completeTexts": true,
+  "archiveHosts": ["data.colonialcollections.nl"]
 }

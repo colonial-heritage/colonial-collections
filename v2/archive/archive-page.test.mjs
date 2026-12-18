@@ -295,3 +295,86 @@ test('the page uses the colours of the datahub', () => {
     assert.ok(html.includes(colour), colour);
   }
 });
+
+// ---- the sunset line (owner, 2026-12-18) ---------------------------------------------
+
+const SUNSET_NL = "Deze archiefpagina's blijven beschikbaar tot 1 januari 2029.";
+const SUNSET_EN = 'These archive pages will remain available until 1 January 2029.';
+const sunset = out => {
+  assert.ok(out.includes(SUNSET_NL.replace("'", '&#39;')) || out.includes(SUNSET_NL));
+  assert.ok(out.includes(SUNSET_EN));
+};
+
+test('a record carries the sunset line, in Dutch and in English', async () => {
+  sunset(await show({[TM01]: entry()}));
+});
+
+test('the "not in the archive" page carries the sunset line too', async () => {
+  sunset(await show({}));
+});
+
+// ---- data.colonialcollections.nl: the v1 datasets (owner, 2026-12-18) --------------
+// The same page serves the old dataset addresses of Triply's platform. Only the
+// five public main datasets are listed, each with its description, its number
+// of triples, CC0 (owner: every dataset of the datahub is CC0) and its HDT file
+// in the public bucket. An old dataset address, also with whatever Triply put
+// after it, shows that one dataset; anything else on the name shows the list.
+
+const DATA_HOST = 'data.colonialcollections.nl';
+const HDT = 'https://colonialcollections-nl-s3-001.p-322.com/v1/hdt/';
+const datasets = [
+  ['data-hub/knowledge-graph', 'Knowledge Graph', '38,193,245'],
+  ['data-hub/search-graph', 'Search Graph', '7,341,419'],
+  ['nmvw/collection-archives', 'NMVW Collection Archives', '48,190,188'],
+  ['nmvw/thesaurus', 'Thesaurus', '216,103'],
+  ['Bronbeek/collections', 'Collections', '13,122,846'],
+];
+const onData = (path, fetchJson = fetchOf({}).fetchJson) => archive.render(path, fetchJson, '', DATA_HOST);
+const names = out => [...out.matchAll(/<h2 class="dataset">([^<]*)<\/h2>/g)].map(m => m[1]);
+
+test('the home page lists the five datasets, in this order', async () => {
+  assert.deepEqual(names(await onData('/')), datasets.map(d => d[1]));
+});
+
+test('each dataset shows its triples, CC0 and its HDT file', async () => {
+  const out = await onData('/');
+  for (const [path, , triples] of datasets) {
+    assert.ok(out.includes(`<a href="${HDT}${path}.hdt">`), path);
+    assert.ok(out.includes(triples), triples);
+  }
+  assert.equal((out.match(/CC0 1\.0/g) ?? []).length, 5);
+});
+
+test('an old dataset address shows that one dataset', async () => {
+  assert.deepEqual(names(await onData('/nmvw/collection-archives')), ['NMVW Collection Archives']);
+  assert.deepEqual(names(await onData('/Bronbeek/collections')), ['Collections']);
+});
+
+test("whatever Triply put after a dataset's address shows that dataset", async () => {
+  assert.deepEqual(names(await onData('/data-hub/knowledge-graph/table')), ['Knowledge Graph']);
+  assert.deepEqual(names(await onData('/data-hub/knowledge-graph/graphs?x=1')), ['Knowledge Graph']);
+});
+
+test('any other address on the name shows the list', async () => {
+  assert.equal(names(await onData('/rijksmuseum')).length, 5);
+  assert.equal(names(await onData('/sarah/pm-sampo')).length, 5);
+});
+
+test('nothing is fetched for the dataset pages', async () => {
+  const {asked, fetchJson} = fetchOf({});
+  await onData('/', fetchJson);
+  assert.deepEqual(asked, []);
+});
+
+test('the dataset pages carry the notice, the sunset line and the contact line', async () => {
+  const out = await onData('/');
+  assert.ok(out.includes(NOTICE_NL) && out.includes(NOTICE_EN));
+  sunset(out);
+  assert.ok(out.includes(CONTACT_NL) && out.includes(CONTACT_EN));
+});
+
+test('an ARK on the dataset name is still shown as an ARK', async () => {
+  const {fetchJson} = fetchOf({[TM01]: entry()});
+  const out = await archive.render(`/ark:/27023/${TM01}`, fetchJson, '', DATA_HOST);
+  assert.ok(out.includes(`<h1>${TM01}</h1>`));
+});

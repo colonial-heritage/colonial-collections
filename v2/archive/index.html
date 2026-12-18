@@ -36,6 +36,13 @@
       a.chip:hover { border-bottom-color: #22609D; }
       .lang { color: hsl(216, 35%, 52%); font-size: 0.8em; margin-left: 0.3em; }
       .absent p { margin: 0.25rem 0; font-size: 1.1rem; }
+      .sunset { margin: -1rem 0 1.5rem; font-size: 0.9rem; color: hsl(216, 35%, 40%); }
+      .dataset-block { border-top: 4px solid hsl(145, 65%, 40%); background: hsl(216, 35%, 97%); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; border-radius: 0 0 0.5rem 0.5rem; }
+      .dataset-block h2 { margin: 0; color: hsl(220, 82%, 20%); }
+      .dataset-block .owner { margin: 0 0 0.75rem; color: hsl(216, 35%, 40%); }
+      .dataset-block dl { display: grid; grid-template-columns: 8rem 1fr; gap: 0.25rem 1rem; margin: 1rem 0 0; }
+      .dataset-block dt { font-weight: 600; color: hsl(216, 35%, 40%); }
+      .dataset-block dd { margin: 0; }
       footer { position: relative; background: #082154; color: hsl(216, 35%, 88%); padding: 2rem 1.5rem 6rem; margin-top: 3rem; overflow: hidden; }
       footer p { position: relative; max-width: 40rem; margin: 0 0 0.75rem; font-size: 0.9rem; }
       footer svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; opacity: 0.15; }
@@ -84,6 +91,53 @@
         const PART_EN = ' of the object this record belongs to';
         const ABSENT_NL = 'Deze identifier staat niet in het archief';
         const ABSENT_EN = 'This identifier is not in the archive';
+        const SUNSET_NL = "Deze archiefpagina's blijven beschikbaar tot 1 januari 2029.";
+        const SUNSET_EN = 'These archive pages will remain available until 1 January 2029.';
+
+        // data.colonialcollections.nl, where Triply's platform served the
+        // datasets of version 1 (owner, 2026-12-18): the five public main
+        // datasets, with Triply's description and owner, the number of triples
+        // in our dump of 17 December 2026, CC0 (owner: every dataset of the
+        // datahub is CC0) and the HDT file in the public bucket.
+        const DATA_HOST = 'data.colonialcollections.nl';
+        const HDT = 'https://colonialcollections-nl-s3-001.p-322.com/v1/hdt/';
+        const DATASETS = [
+          {
+            "path": "data-hub/knowledge-graph",
+            "name": "Knowledge Graph",
+            "owner": "Colonial Collections Consortium",
+            "triples": 38193245,
+            "description": "The knowledge graph of Colonial Collections. It contains heritage information from data providers, combined with information from other sources, e.g. terms from thesauri and dataset descriptions from the Dataset Register of the Dutch Digital Heritage Network (NDE).\n\nFeel free to use this dataset, but please be aware that it can change at any time so long as the Colonial Collections project is not finished."
+          },
+          {
+            "path": "data-hub/search-graph",
+            "name": "Search Graph",
+            "owner": "Colonial Collections Consortium",
+            "triples": 7341419,
+            "description": "The search graph of Colonial Collections. It contains a selection of the information from the [knowledge graph](https://data.colonialcollections.nl/data-hub/knowledge-graph). The search graph enables full-text searching the information and is used by the frontend applications of Colonial Collections.\n\nFeel free to use this dataset, but please be aware that it can change at any time, depending on the requirements of the frontend applications. If you want to have a more stable dataset, use the knowledge graph instead."
+          },
+          {
+            "path": "nmvw/collection-archives",
+            "name": "NMVW Collection Archives",
+            "owner": "Nationaal Museum van Wereldculturen",
+            "triples": 48190188,
+            "description": "Bij het Wereldmuseum geloven we dat de wereld geen centrum heeft, maar één groot netwerk is waarin alles invloed heeft op elkaar. We onderzoeken de wereld om ons heen en proberen die beter te begrijpen via onze collectie en met onze tentoonstellingen en programmering. Op alle locaties van Wereldmuseum – in Amsterdam, Leiden, Nijmegen, Rotterdam - gaat het over thema’s die onze dagelijkse levens beïnvloeden. \n\nDe objecten uit onze collectie vertellen stuk voor stuk een menselijk verhaal. Verhalen over universele thema’s zoals vieren, rouwen, versieren, bidden, liefhebben en vechten. Thema’s die allemaal één ding met elkaar gemeen hebben. Ze laten zien dat we op de verschillen na hetzelfde zijn: mens.\n\nDe collectie bestaat uit objecten uit de Rijkscollectie, beheerd door het Nationaal Museum van Wereldculturen (afkomstig van het voormalige Tropenmuseum Amsterdam, Museum Volkenkunde Leiden en Afrika Museum Berg en Dal). Sinds 2017 werkt NMVW nauw samen met de Stichting Wereldmuseum Rotterdam, die een gemeentelijke collectie beheert. Hier en op onze collectiesite wordt alles gepubliceerd als Collectie Wereldmuseum. Samen bevatten deze collecties bijna 450.000 voorwerpen, 260.000 fotografische beelden en zo'n 350.000 items documentair beeldmateriaal.\n\nVeel voorwerpen zijn in Nederland terecht gekomen tijdens de koloniale periode. Daarnaast bestaat de collectie uit hedendaagse kunstvoorwerpen, maar wat betreft de koloniale kunst kan er sprake zijn van roofkunst, en kunstobjecten die je kunt zien als onvrijwillig bezitsverlies. We staan zeer positief en open tegenover teruggave hiervan, iets dat de afgelopen jaren meermalen gebeurd is."
+          },
+          {
+            "path": "nmvw/thesaurus",
+            "name": "Thesaurus",
+            "owner": "Nationaal Museum van Wereldculturen",
+            "triples": 216103,
+            "description": "The NMVW thesaurus has a long history, first under the name OVM-thesaurus, later SVCN-thesaurus. The thesaurus is mapped to AAT and geonames via `skos:exactMatch` relations. \n\n```\nhttp://collectie.wereldculturen.nl/downloads/XMLRDFthesaurus.zip\n```"
+          },
+          {
+            "path": "Bronbeek/collections",
+            "name": "Collections",
+            "owner": "Bronbeek",
+            "triples": 13122846,
+            "description": ""
+          }
+        ];
 
         const escape = text =>
           String(text)
@@ -131,7 +185,41 @@
         }
 
         const contact = () =>
-          '<p class="contact">' + escape(CONTACT_NL) + '<br>' + escape(CONTACT_EN) + '</p>';
+          '<p class="contact">' + escape(CONTACT_NL) + '<br>' + escape(CONTACT_EN) + '</p>\n' +
+          '<p class="sunset">' + escape(SUNSET_NL) + '<br>' + escape(SUNSET_EN) + '</p>';
+
+        const notice = () =>
+          '<div class="notice"><p>' + escape(NOTICE_NL) + '</p><p>' + escape(NOTICE_EN) + '</p></div>';
+
+        // A description from Triply, as plain text: paragraphs, Markdown
+        // links as their text, code fences left out.
+        const description = text =>
+          text
+            .replace(/```/g, '')
+            .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+            .replace(/`/g, '')
+            .split(/\n\s*\n/)
+            .map(part => part.trim())
+            .filter(Boolean)
+            .map(part => '<p>' + escape(part) + '</p>')
+            .join('');
+
+        const dataset = d =>
+          '<section class="dataset-block"><h2 class="dataset">' + escape(d.name) + '</h2>' +
+          '<p class="owner">' + escape(d.owner) + '</p>' +
+          description(d.description) +
+          '<dl><dt>Triples</dt><dd>' + d.triples.toLocaleString('en-GB') + '</dd>' +
+          '<dt>Licence</dt><dd>CC0 1.0</dd>' +
+          '<dt>Download</dt><dd><a href="' + escape(HDT + d.path + '.hdt') + '">' + escape(d.path + '.hdt') + '</a> (HDT)</dd></dl>' +
+          '</section>';
+
+        // An old dataset address, also with whatever Triply put after it,
+        // shows that one dataset; any other address the list.
+        function datasets(pathname) {
+          const path = decodeURIComponent(pathname).replace(/^\/+/, '');
+          const one = DATASETS.find(d => path === d.path || path.startsWith(d.path + '/'));
+          return [notice(), contact(), ...(one ? [one] : DATASETS).map(dataset)].join('\n');
+        }
 
         const absent = () =>
           '<div class="absent"><p>' + ABSENT_NL + '</p>\n<p>' + ABSENT_EN + '</p></div>\n' + contact();
@@ -178,7 +266,8 @@
         // (…#Nanopub). A browser never sends the part after # to the server,
         // so it comes from the address here: the name with its fragment if the
         // archive has that, otherwise the name alone.
-        async function render(pathname, fetchJson, hash = '') {
+        async function render(pathname, fetchJson, hash = '', host = '') {
+          if (host === DATA_HOST && !pathname.startsWith('/ark:')) return datasets(pathname);
           const ark = parseArk(pathname);
           const file = fileFor(ark);
           if (!file) return absent();
@@ -194,7 +283,7 @@
           if (!has(name)) return absent();
           const entry = data[name];
           return [
-            '<div class="notice"><p>' + escape(NOTICE_NL) + '</p><p>' + escape(NOTICE_EN) + '</p></div>',
+            notice(),
             contact(),
             '<div class="record">',
             entity(name, entry),
@@ -215,7 +304,8 @@
                 const response = await fetch(url);
                 return response.ok ? response.json() : null;
               },
-              location.hash
+              location.hash,
+              location.hostname
             )
             .then(html => {
               document.getElementById('archive').innerHTML = html;
