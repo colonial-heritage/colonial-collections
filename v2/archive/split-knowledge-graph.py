@@ -45,6 +45,10 @@ OP_SECRET = "op://P-322 Deployment Keys/R2_SECRET_ACCESS_KEY/credential"
 ARK = "https://n2t.net/ark:/27023/"
 TM01 = "352ac3d883a848206acd7a5dec9f5653"
 HASH = re.compile(r"^[0-9a-f]{32}$")
+# On 2026-12-18 the public bucket answered 403 to this script's check while a
+# browser got the same file; Python's own User-Agent ("Python-urllib/3.x") is the
+# likely reason, so the checks say who they are.
+AGENT = {"User-Agent": "p-322 split-knowledge-graph (gertjan@filarski.com)"}
 
 # One term of N-Triples: <iri>, _:blank, or "text" with @language or ^^<datatype>.
 TERM = r'<[^>]*>|_:\S+|"(?:[^"\\]|\\.)*"(?:@[A-Za-z0-9-]+|\^\^<[^>]*>)?'
@@ -129,13 +133,14 @@ def sparql_count(name):
     query = f"SELECT (COUNT(*) AS ?n) WHERE {{ <{ARK}{name}> ?p ?o }}"
     request = urllib.request.Request(
         SPARQL, data=urllib.parse.urlencode({"query": query}).encode(),
-        headers={"Accept": "application/sparql-results+json"})
+        headers={"Accept": "application/sparql-results+json", **AGENT})
     with urllib.request.urlopen(request, timeout=120) as r:
         return int(json.load(r)["results"]["bindings"][0]["n"]["value"])
 
 
 def archive_count(name):
-    with urllib.request.urlopen(PUBLIC + name[:3] + ".json", timeout=60) as r:
+    request = urllib.request.Request(PUBLIC + name[:3] + ".json", headers=AGENT)
+    with urllib.request.urlopen(request, timeout=60) as r:
         body = r.read()
     if body[:2] == b"\x1f\x8b":
         body = gzip.decompress(body)
