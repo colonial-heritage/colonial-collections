@@ -99,7 +99,9 @@
         // datasets, with Triply's description and owner, the number of triples
         // in our dump of 17 December 2026, CC0 (owner: every dataset of the
         // datahub is CC0) and the HDT file in the public bucket.
-        const DATA_HOST = 'data.colonialcollections.nl';
+        // api.colonialcollections.nl, Triply's API, shows the same list
+        // (owner, 2026-12-18); its addresses start with /datasets/.
+        const DATA_HOSTS = ['data.colonialcollections.nl', 'api.colonialcollections.nl'];
         const HDT = 'https://colonialcollections-nl-s3-001.p-322.com/v1/hdt/';
         const DATASETS = [
           {
@@ -216,7 +218,7 @@
         // An old dataset address, also with whatever Triply put after it,
         // shows that one dataset; any other address the list.
         function datasets(pathname) {
-          const path = decodeURIComponent(pathname).replace(/^\/+/, '');
+          const path = decodeURIComponent(pathname).replace(/^\/+/, '').replace(/^datasets\//, '');
           const one = DATASETS.find(d => path === d.path || path.startsWith(d.path + '/'));
           return [notice(), contact(), ...(one ? [one] : DATASETS).map(dataset)].join('\n');
         }
@@ -267,7 +269,7 @@
         // so it comes from the address here: the name with its fragment if the
         // archive has that, otherwise the name alone.
         async function render(pathname, fetchJson, hash = '', host = '') {
-          if (host === DATA_HOST && !pathname.startsWith('/ark:')) return datasets(pathname);
+          if (DATA_HOSTS.includes(host) && !pathname.startsWith('/ark:')) return datasets(pathname);
           const ark = parseArk(pathname);
           const file = fileFor(ark);
           if (!file) return absent();

@@ -378,3 +378,44 @@ test('an ARK on the dataset name is still shown as an ARK', async () => {
   const out = await archive.render(`/ark:/27023/${TM01}`, fetchJson, '', DATA_HOST);
   assert.ok(out.includes(`<h1>${TM01}</h1>`));
 });
+
+// ---- api.colonialcollections.nl: the same downloads page (owner, 2026-12-18) -------
+// Triply's API addresses start with /datasets/<account>/<dataset>/…; those
+// show that one dataset, anything else the list.
+
+const API_HOST = 'api.colonialcollections.nl';
+const onApi = path => archive.render(path, fetchOf({}).fetchJson, '', API_HOST);
+
+test('the api name shows the five datasets', async () => {
+  assert.deepEqual(names(await onApi('/')), datasets.map(d => d[1]));
+});
+
+test("an old SPARQL address on the api name shows that dataset", async () => {
+  assert.deepEqual(names(await onApi('/datasets/data-hub/knowledge-graph/services/kg/sparql')), ['Knowledge Graph']);
+});
+
+test('an old dataset address on the api name shows that dataset', async () => {
+  assert.deepEqual(names(await onApi('/datasets/nmvw/collection-archives')), ['NMVW Collection Archives']);
+});
+
+test('any other address on the api name shows the list', async () => {
+  assert.equal(names(await onApi('/accounts?limit=500')).length, 5);
+});
+
+test('the api name carries the notice, the sunset line and the contact line', async () => {
+  const out = await onApi('/');
+  assert.ok(out.includes(NOTICE_EN));
+  sunset(out);
+  assert.ok(out.includes(CONTACT_EN));
+});
+
+test('an ARK on the api name is still shown as an ARK', async () => {
+  const {fetchJson} = fetchOf({[TM01]: entry()});
+  const out = await archive.render(`/ark:/27023/${TM01}`, fetchJson, '', API_HOST);
+  assert.ok(out.includes(`<h1>${TM01}</h1>`));
+});
+
+test('the settings name both data and api as archive hosts', () => {
+  const settings = JSON.parse(readFileSync(new URL('../settings.json', import.meta.url), 'utf-8'));
+  assert.deepEqual(settings.archiveHosts, ['data.colonialcollections.nl', 'api.colonialcollections.nl']);
+});
